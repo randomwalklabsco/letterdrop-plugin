@@ -31,9 +31,8 @@ first as if it answered the second.
 `include` decides both shape and cost. The default — `contacts`,
 `custom_columns`, `buying_committee` — is what table, CSV and report questions
 need. Add `summary` for the metric cards, `summary_details` for the per-deal
-rows behind them, `filter_options` for the values a filter accepts,
-`engagements` for a contact's full signal history, `profile_details` for role
-and biography text.
+rows behind them, `filter_options` for the values a filter accepts. Every
+engaged contact always carries its full signal history in `signals`.
 
 Follow `pagination.nextOffset` until `pagination.hasMore` is false. Do not
 guess offsets, and do not stop at the first page because it looked complete.
