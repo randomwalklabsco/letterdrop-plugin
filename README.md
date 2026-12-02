@@ -67,20 +67,58 @@ The MCP server provides six tools:
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 
-## Data this plugin returns
+## Data, sources and opt-out
 
-The connector returns data your Letterdrop workspace already holds, and nothing
-else. That includes personal information about people at the accounts it lists:
-names, job titles, companies and profile links, plus any work email, personal
-email or phone number the workspace has already found for them. It also returns
-your own CRM records and your teammates' names and email addresses. It does not
-look up new contact details, contact anyone, or send email, messages or
-sequences.
+### What it returns
 
-Everything it returns enters your Claude conversation, so treat it as you would
-any export of your CRM. You are responsible for using it in line with privacy
-and anti-spam law (for example GDPR, CAN-SPAM and CASL) and with the consent
-your workspace holds. How Letterdrop handles this data is described in the
+Business contact details only, for people at the accounts in your workspace:
+name, job title, employer, company domain, public professional profile link,
+business email (an address on the employer's domain; consumer mailboxes such as
+Gmail are filtered out before anything is returned) and business or direct-dial
+phone. Locations are the company's headquarters city and country, never a
+person's own. It also returns your own CRM records and your teammates' names
+and work email addresses.
+
+It never returns personal email addresses, personal phone numbers, dates of
+birth, home addresses or a person's location. It does not look up new contact
+details, contact anyone, or send email, messages or sequences.
+
+### Where the data comes from
+
+1. **Public business-context signals.** Public interactions on professional
+   social networks that are directed at a competitor's company or its
+   employees: a public reaction or comment on their post, a follow, or a
+   connection. Letterdrop records the signal type, the competitor, the date and
+   the person's public job title and employer — enough to tell that a company
+   may be evaluating a competitor. It does not read private messages, track
+   anyone off-platform or across the web, or collect anything outside a
+   professional context.
+2. **Your own CRM.** Accounts, contacts, deals and activity your workspace has
+   connected.
+3. **Business-contact data providers.** Business email and phone for a
+   contact, sourced from [DATA PROVIDERS].
+
+### Legal basis
+
+Letterdrop processes this business contact data on the basis of legitimate
+interest in business-to-business sales and marketing (GDPR Art. 6(1)(f) and
+its UK equivalent), limited to professional information and assessed against
+the interests of the people concerned. For data from your CRM, Letterdrop acts
+as your processor and you remain the controller.
+
+### Notice to the people in this data
+
+The people in this data are not Letterdrop users, so Letterdrop tells them
+directly: it publishes a notice for people whose data it processes (GDPR
+Art. 14) at [NOTICE URL]. The notice explains what is collected, from where,
+why, for how long, and how to object.
+
+### Opt out and removal
+
+Anyone can ask to be removed. Use [OPT-OUT FORM URL] or email
+[privacy@letterdrop.com]. Letterdrop deletes the person's data from every
+workspace within 30 days and adds them to a suppression list, so they are not
+collected again. Full details are in the
 [privacy policy](https://letterdrop.com/privacy).
 
 ## Authentication
