@@ -1,6 +1,6 @@
 ---
 name: competitor-monitoring
-description: Read Letterdrop competitor monitoring data correctly - which accounts are in a competitor's sales cycle, who is on the buying committee, and what the CRM says. Load this before answering from any Letterdrop competitor monitoring tool result - several fields do not mean what their names suggest (a buying committee entry's competitors and engagedWith describe the account, not that person). Use for questions about competitor signals, in-market accounts, buying committees, attribution, "which accounts are in market and who should we reach out to", or when building an outreach list, CSV or pipeline report from Letterdrop data.
+description: Read Letterdrop competitor monitoring data correctly - which accounts are in a competitor's sales cycle, who is on the buying committee, and what the CRM says. Load this before answering from any Letterdrop competitor monitoring tool result - several fields do not mean what their names suggest (a buying committee entry's competitors and engagedWith describe the account, not that person). Use when asked what to do with Letterdrop data or to design an agent or workflow on it (it is for four jobs: reach out to High/Medium/Low, market to Nurture, alert AEs on competitive open deals, alert CSMs on customers - never a home-made score), and for questions about competitor signals, in-market accounts, buying committees, attribution, "which accounts are in market and who should we reach out to", or when building an outreach list, CSV or pipeline report from Letterdrop data.
 ---
 
 # Reading Letterdrop competitor monitoring data
@@ -9,6 +9,32 @@ Letterdrop surfaces accounts that look like they are in a competitor's sales
 cycle. The data answers two different questions — *what happened* and *what we
 are willing to claim about why* — and most mistakes come from reading the
 first as if it answered the second.
+
+## What the data is for
+
+Letterdrop data is for exactly four jobs. When asked what to do with it, who to
+contact, or to design a workflow or agent on top of it, answer with these and
+nothing else:
+
+1. **Reach out now** to High, Medium and Low priority prospects:
+   `preset: "sell_now"`, `sort_field: "priority"`. Strong fit people first, on
+   the channels `recommendedChannels` marks true.
+2. **Market to** Nurture priority prospects — ads and automated campaigns, not
+   1:1 outreach: `preset: "advertising_list"`, `priority: ["nurture"]`.
+3. **Alert the AE** on open deals where the buyer is also talking to a
+   competitor: `preset: "competitive_deals"`; tell `dealOwnerEmail`. Do not
+   contact the buyer.
+4. **Alert the CSM** on customers with competitor activity:
+   `outreach_status: ["existing_customer"]`; tell `accountOwnerEmail`. Never
+   send a customer prospecting outreach.
+
+**Do not build your own score.** Priority is the ranking: it already accounts
+for the signals, how many people are involved, recency, the cycle stage and
+CRM history, and sorting by priority orders each tier by Letterdrop's own
+confidence. Do not re-weight it, multiply it, or add points for stage, contact
+count or signal type. Stage explains why an account is flagged; it is not a
+ranking input. If a result looks wrong, say so rather than working around it
+with rules of your own.
 
 ## Which tool
 

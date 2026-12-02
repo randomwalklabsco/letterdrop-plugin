@@ -26,3 +26,7 @@ Then call out, in a sentence each:
 
 Say how many accounts matched in total and whether you are showing all of them
 or a first page.
+
+Group the accounts by what to do with them, using priority as it is (never a
+score of your own): reach out now (High, Medium, Low), market to (Nurture),
+alert the AE (open deal), alert the CSM (customer).

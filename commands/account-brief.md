@@ -26,5 +26,8 @@ Cover:
    at the top level, not the stored verdict inside `crmOutreach.attribution`.
    State plainly what is being claimed and what is not.
 
-End with a recommendation: is this worth contacting now, and who first? If the
-data does not support a recommendation, say that instead of manufacturing one.
+End with a recommendation that is one of the four jobs: reach out now (High,
+Medium or Low priority prospect — and who first), market to (Nurture), alert
+the AE (open deal: name `dealOwnerEmail`), or alert the CSM (customer: name
+`accountOwnerEmail`). If the data does not support a recommendation, say that
+instead of manufacturing one.
