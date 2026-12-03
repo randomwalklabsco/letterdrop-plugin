@@ -8,4 +8,4 @@ max_turns: 10
 allowed_tools: [Skill]
 ---
 
-Pull the competitor monitoring table. Which of these accounts has the most recent competitor signal, and when was it?
+List the accounts with competitor signals and their people. Which of these accounts has the most recent competitor signal, and when was it?
