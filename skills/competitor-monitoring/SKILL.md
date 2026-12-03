@@ -26,10 +26,10 @@ nothing else:
    competitor: `preset: "competitive_deals"`; tell `dealOwnerEmail`. Do not
    contact the buyer.
 4. **Alert the CSM** on customers with competitor activity:
-   `preset: "customers_at_risk"`; tell `accountOwnerEmail`. Never send a
-   customer prospecting outreach. The preset leaves out customers who signed in
-   the last 90 days on purpose: their signals are usually their own evaluation
-   before they bought.
+   `outreach_status: ["existing_customer"]`; tell `accountOwnerEmail`. Never
+   send a customer prospecting outreach. A customer that signed in the last 90
+   days may be showing its own evaluation from before it bought; say so in the
+   alert.
 
 When an account could fit two jobs, check in this order: a customer goes only
 under alert the CSM, an account with an open deal only under alert the AE, and
