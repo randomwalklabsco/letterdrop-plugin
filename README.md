@@ -56,16 +56,36 @@ and attribution is a claim rather than an ordering of dates.
 
 ## Tools
 
-The MCP server provides six tools:
+The MCP server provides these tools, one per job, on top of the public
+[Letterdrop API](https://docs.letterdrop.com):
 
 | Tool | Access |
 |---|---|
-| `get_competitor_monitoring_table` | read |
-| `get_competitor_monitoring_account_details` | read |
+| `prioritize_accounts` | read — who to reach out to now, and why |
+| `find_accounts` | read — a filtered list of accounts |
+| `get_account_brief` | read — one account in depth |
+| `whats_changed` | read — what moved since a date |
+| `get_roi_report` | read — deals and pipeline from competitor signals |
+| `export_audience` | read — an ad audience or contact list as a CSV link |
+| `describe_fields` | read — every field and the values it takes |
+| `update_account` | write — claim, dismiss or confirm an account in Letterdrop |
+| `list_target_accounts` | read |
+| `add_target_accounts` | write |
+| `remove_target_accounts` | write — removes target accounts |
+| `get_target_account_job_changes` | read |
+| `list_tracked_competitors` | read |
 | `get_knowledge_base_buyer_filters` | read |
-| `update_knowledge_base_buyer_filters` | write — replaces the workspace's saved buyer filters |
+| `update_knowledge_base_buyer_filters` | write — replaces the saved lists it is sent |
+| `get_knowledge_base_company_context` | read |
+| `update_knowledge_base_company_context` | write — replaces the company description |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
+
+## ChatGPT
+
+The same connector is published to the ChatGPT plugin directory. OpenAI reads
+the root `plugin.json` (listing and review cases) and `mcp.json`; build the
+upload with `scripts/build-openai-zip.sh`.
 
 ## Data, sources and opt-out
 
@@ -125,7 +145,7 @@ collected again. Full details are in the
 
 OAuth 2.1 with PKCE against `api.letterdrop.com`; no API key to paste and no
 credentials stored by the plugin. Grants carry `mcp.read` or `mcp.read
-mcp.write` — a read-only grant is never offered either write tool.
+mcp.write` — a read-only grant is never offered a write tool.
 
 ## Development
 
