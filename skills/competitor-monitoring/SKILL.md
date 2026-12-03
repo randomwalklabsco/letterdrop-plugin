@@ -1,6 +1,6 @@
 ---
 name: competitor-monitoring
-description: Read Letterdrop competitor monitoring data correctly - which accounts are in a competitor's sales cycle, who is on the buying committee, and what the CRM says. Load this before answering from any Letterdrop competitor monitoring tool result - several fields do not mean what their names suggest (a buying committee entry's competitors and engagedWith describe the account, not that person). Use for questions about competitor signals, in-market accounts, buying committees, attribution, "which accounts are in market and who should we reach out to", or when building an outreach list, CSV or pipeline report from Letterdrop data.
+description: Read Letterdrop competitor monitoring data correctly - which accounts are in a competitor's sales cycle, who is on the buying committee, and what the CRM says. Load this before answering from any Letterdrop competitor monitoring tool result - several fields do not mean what their names suggest (a buying committee entry's competitors and engagedWith describe the account, not that person). Use when asked what to do with Letterdrop data or to design an agent or workflow on it (it is for four jobs: reach out to High/Medium/Low, market to Nurture, alert AEs on competitive open deals, alert CSMs on customers - never a home-made score), and for questions about competitor signals, in-market accounts, buying committees, attribution, "which accounts are in market and who should we reach out to", or when building an outreach list, CSV or pipeline report from Letterdrop data.
 ---
 
 # Reading Letterdrop competitor monitoring data
@@ -9,6 +9,54 @@ Letterdrop surfaces accounts that look like they are in a competitor's sales
 cycle. The data answers two different questions — *what happened* and *what we
 are willing to claim about why* — and most mistakes come from reading the
 first as if it answered the second.
+
+## What the data is for
+
+Letterdrop data is for exactly four jobs. When asked what to do with it, who to
+contact, or to design a workflow or agent on top of it, answer with these and
+nothing else:
+
+1. **Reach out now** to High, Medium and Low priority prospects:
+   `preset: "sell_now"`, `sort_field: "priority"`. Contact people with
+   `contactBucket: "strong"` (Strong fit) first, then `"potential"`; never
+   `"weak"` (Do not contact). Use the channels `recommendedChannels` marks true.
+2. **Market to** Nurture priority prospects — ads and automated campaigns, not
+   1:1 outreach: `preset: "advertising_list"`, `priority: ["nurture"]`.
+3. **Alert the AE** on open deals where the buyer is also talking to a
+   competitor: `preset: "competitive_deals"`; tell `dealOwnerEmail`. Do not
+   contact the buyer.
+4. **Alert the CSM** on customers with competitor activity:
+   `outreach_status: ["existing_customer"]`; tell `accountOwnerEmail`. Never
+   send a customer prospecting outreach. A customer that signed in the last 90
+   days may be showing its own evaluation from before it bought; say so in the
+   alert.
+
+When an account could fit two jobs, check in this order: a customer goes only
+under alert the CSM, an account with an open deal only under alert the AE, and
+everyone else is grouped by priority. Customers and accounts with an open deal
+never go into an outreach or marketing list.
+
+When the jobs run on a schedule, remember each (job, `companyKey`) pair you
+have acted on. An account that enters a new job is new for that job (a
+prospect that opens a deal gets its AE alert; a Nurture account re-scored to
+Low gets outreach). Within the same job, act on an account again only when
+its `lastEngaged` date moves past your last run, so no owner is alerted twice
+for the same signals.
+
+**Do not build your own score.** Priority is the ranking: it already accounts
+for the signals, how many people are involved, recency, the cycle stage and
+CRM history, and sorting by priority orders each tier by Letterdrop's own
+confidence. Do not re-weight it, multiply it, or add points for stage, contact
+count or signal type. Stage explains why an account is flagged; it is not a
+ranking input. If a result looks wrong, say so rather than working around it
+with rules of your own.
+
+High, Medium and Low are urgent: in Letterdrop's validation study
+(letterdrop.com/data-validation) 29% of High, 23% of Medium and 11% of Low
+accounts were winnable deals, against about 3% for a typical target list. An
+account whose signals are all historic keeps its priority: never drop it or
+move it down for lack of a recent date (rule 1 below is about how you describe
+it, not whether you work it).
 
 ## Which tool
 
@@ -54,7 +102,8 @@ before concluding an account has no buying committee.
 a pre-existing relationship rather than something that happened recently. Its
 timestamps are null on purpose. `collectedDate` is when the record entered the
 workspace, often recent — never present it as an activity date, and never count
-these as evidence of a live cycle.
+these as evidence of a live cycle. The account's priority still stands, so it stays in its
+job.
 
 **2. Buying committee members produced no signal.** `contactType: 'Engaged
 Contact'` (`hasOwnSignal: true`) means the signal came from that person

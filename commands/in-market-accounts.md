@@ -26,3 +26,10 @@ Then call out, in a sentence each:
 
 Say how many accounts matched in total and whether you are showing all of them
 or a first page.
+
+Group the accounts by what to do with them, using priority as it is (never a
+score of your own). Check in this order, and put each account in one group
+only: alert the CSM (customer), alert the AE (open deal), then by priority for
+everyone else: reach out now (High, Medium, Low) or market to (Nurture). Never
+list a customer or an account with an open deal under reach out now or market
+to.
