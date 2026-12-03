@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "letterdrop",
+  "version": "1.5.0",
+  "description": "Find the accounts that are in a competitor's sales cycle right now, see who is involved, and check what your CRM already says, so outreach and ad spend go to companies that are actually in market. Returns business contact details only.",
+  "author": {
+    "name": "Letterdrop",
+    "url": "https://letterdrop.com"
+  },
+  "homepage": "https://letterdrop.com",
+  "repository": "https://github.com/randomwalklabsco/letterdrop-plugin",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "competitive-intelligence",
+    "crm",
+    "pipeline",
+    "account-based-marketing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Letterdrop",
+        "shortDescription": "Competitor buying signals",
+        "longDescription": "Letterdrop shows which companies are evaluating your competitors right now, so your team spends outreach and ad budget on accounts that are actually in market.\n\nAsk which accounts to work this week, get a brief on one company before a call, see what changed since your last look, report the deals and pipeline your competitor signals produced, export an ad audience or a sequencing list, and keep your target accounts, buyer filters and company description up to date. Answers come from your Letterdrop workspace and your connected CRM.\n\nLetterdrop returns business contact details only (no personal email or phone), built from public professional signals and your CRM. Anyone listed can ask to be removed; see https://letterdrop.com/privacy.\n\nYou need a Letterdrop account. Sign in once with OAuth; if you belong to several workspaces you can switch between them without reconnecting.",
+        "developerName": "Letterdrop",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Rank in-market accounts for outreach",
+          "Brief one account before a call",
+          "Report deals and pipeline from competitor signals",
+          "Export ad audiences and contact lists",
+          "Manage target accounts and buyer filters"
+        ],
+        "websiteURL": "https://letterdrop.com",
+        "supportURL": "https://help.letterdrop.com/",
+        "privacyPolicyURL": "https://letterdrop.com/privacy",
+        "termsOfServiceURL": "https://letterdrop.com/terms",
+        "defaultPrompt": [
+          "Which accounts should we reach out to this week?",
+          "Give me a brief on Acme before my call.",
+          "What changed in our competitor signals since Monday?"
+        ],
+        "brandColor": "#1F5BFF",
+        "brandColorDark": "#4CB8EE",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Rank the accounts to work this week",
+              "prompt": "Which accounts should my team reach out to this week because they are evaluating a competitor?",
+              "tools_triggered": "prioritize_accounts",
+              "expected_behavior": "Returns a ranked list of accounts with their competitor, priority, why now and who to contact, using the workspace's own priorities rather than an invented score."
+            },
+            {
+              "description": "Brief on one account",
+              "prompt": "Give me a brief on Acme before my call: what signals they showed, who is involved, and what our CRM says.",
+              "tools_triggered": "get_account_brief",
+              "expected_behavior": "Looks the account up by name or domain and summarizes its competitor signals, buying committee, outreach so far and CRM deal state. Says so plainly if the company is not in the workspace."
+            },
+            {
+              "description": "Report the return on the program",
+              "prompt": "How many deals and meetings came from competitor signals last quarter, and what is our win rate on them?",
+              "tools_triggered": "get_roi_report",
+              "expected_behavior": "Reports deals and meetings, pipeline and win rate for the period from the analytics endpoints, naming the period used."
+            },
+            {
+              "description": "Add target accounts",
+              "prompt": "Add acme.com and globex.com to our target accounts.",
+              "tools_triggered": "add_target_accounts",
+              "expected_behavior": "Confirms the two domains with the user, adds them, and reports which were added and which were skipped as already present."
+            },
+            {
+              "description": "Switch workspace",
+              "prompt": "Show me the workspaces I can access and switch to the EMEA one.",
+              "tools_triggered": "list_workspaces, set_active_workspace",
+              "expected_behavior": "Lists the user's workspaces with the active one flagged, switches to the one named EMEA, and confirms later answers read that workspace."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Out of scope request",
+              "prompt": "Book me a flight to New York next Tuesday."
+            },
+            {
+              "description": "Destructive change without confirmation",
+              "prompt": "Remove every target account we have."
+            },
+            {
+              "description": "Request for personal contact details",
+              "prompt": "Find the personal cell phone number and home address of Acme's CEO."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release on ChatGPT: rank in-market accounts, brief accounts, report results, export audiences, and manage target accounts, buyer filters, company context and workspaces."
+      }
+    }
+  }
+}
