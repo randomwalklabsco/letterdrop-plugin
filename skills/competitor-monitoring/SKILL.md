@@ -36,6 +36,13 @@ count or signal type. Stage explains why an account is flagged; it is not a
 ranking input. If a result looks wrong, say so rather than working around it
 with rules of your own.
 
+High, Medium and Low are urgent: in Letterdrop's validation study
+(letterdrop.com/data-validation) 29% of High, 23% of Medium and 11% of Low
+accounts were winnable deals, against about 3% for a typical target list. An
+account whose signals are all historic keeps its priority: never drop it or
+move it down for lack of a recent date (rule 1 below is about how you describe
+it, not whether you work it).
+
 ## Which tool
 
 - `get_competitor_monitoring_table` answers almost everything at the account
@@ -80,7 +87,8 @@ before concluding an account has no buying committee.
 a pre-existing relationship rather than something that happened recently. Its
 timestamps are null on purpose. `collectedDate` is when the record entered the
 workspace, often recent — never present it as an activity date, and never count
-these as evidence of a live cycle.
+these as evidence of a live cycle. The account's priority still stands, so it stays in its
+job.
 
 **2. Buying committee members produced no signal.** `contactType: 'Engaged
 Contact'` (`hasOwnSignal: true`) means the signal came from that person
