@@ -17,16 +17,31 @@ contact, or to design a workflow or agent on top of it, answer with these and
 nothing else:
 
 1. **Reach out now** to High, Medium and Low priority prospects:
-   `preset: "sell_now"`, `sort_field: "priority"`. Strong fit people first, on
-   the channels `recommendedChannels` marks true.
+   `preset: "sell_now"`, `sort_field: "priority"`. Contact people with
+   `contactBucket: "strong"` (Strong fit) first, then `"potential"`; never
+   `"weak"` (Do not contact). Use the channels `recommendedChannels` marks true.
 2. **Market to** Nurture priority prospects — ads and automated campaigns, not
    1:1 outreach: `preset: "advertising_list"`, `priority: ["nurture"]`.
 3. **Alert the AE** on open deals where the buyer is also talking to a
    competitor: `preset: "competitive_deals"`; tell `dealOwnerEmail`. Do not
    contact the buyer.
 4. **Alert the CSM** on customers with competitor activity:
-   `outreach_status: ["existing_customer"]`; tell `accountOwnerEmail`. Never
-   send a customer prospecting outreach.
+   `preset: "customers_at_risk"`; tell `accountOwnerEmail`. Never send a
+   customer prospecting outreach. The preset leaves out customers who signed in
+   the last 90 days on purpose: their signals are usually their own evaluation
+   before they bought.
+
+When an account could fit two jobs, check in this order: a customer goes only
+under alert the CSM, an account with an open deal only under alert the AE, and
+everyone else is grouped by priority. Customers and accounts with an open deal
+never go into an outreach or marketing list.
+
+When the jobs run on a schedule, remember each (job, `companyKey`) pair you
+have acted on. An account that enters a new job is new for that job (a
+prospect that opens a deal gets its AE alert; a Nurture account re-scored to
+Low gets outreach). Within the same job, act on an account again only when
+its `lastEngaged` date moves past your last run, so no owner is alerted twice
+for the same signals.
 
 **Do not build your own score.** Priority is the ranking: it already accounts
 for the signals, how many people are involved, recency, the cycle stage and
