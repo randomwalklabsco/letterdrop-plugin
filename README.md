@@ -78,6 +78,9 @@ The MCP server provides these tools, one per job, on top of the public
 | `update_knowledge_base_buyer_filters` | write — replaces the saved lists it is sent |
 | `get_knowledge_base_company_context` | read |
 | `update_knowledge_base_company_context` | write — replaces the company description |
+| `get_activity_leads` | read — people showing activity on your own team's content and profiles |
+| `get_workflow` | read — one workflow's steps |
+| `get_workflow_lead_execution` | read — how one person moved through a workflow, step by step |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 

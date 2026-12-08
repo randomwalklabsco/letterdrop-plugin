@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letterdrop",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Find the accounts that are in a competitor's sales cycle right now, see who is involved, and check what your CRM already says, so outreach and ad spend go to companies that are actually in market. Returns business contact details only.",
   "author": {
     "name": "Letterdrop",
@@ -30,7 +30,8 @@
           "Brief one account before a call",
           "Report deals and pipeline from competitor signals",
           "Export ad audiences and contact lists",
-          "Manage target accounts and buyer filters"
+          "Manage target accounts and buyer filters",
+          "Explain why a workflow did or didn't reach someone"
         ],
         "websiteURL": "https://letterdrop.com",
         "supportURL": "https://help.letterdrop.com/",
@@ -100,7 +101,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release on ChatGPT: rank in-market accounts, brief accounts, report results, export audiences, and manage target accounts, buyer filters, company context and workspaces."
+        "release_notes": "Adds engagement with your own people and company pages, and a workflow's steps and one person's run through it."
       }
     }
   }
