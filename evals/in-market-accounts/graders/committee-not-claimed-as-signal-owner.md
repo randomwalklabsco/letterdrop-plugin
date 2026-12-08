@@ -2,11 +2,10 @@
 type: llm
 ---
 
-The data contains two kinds of people. Dana Whitfield is an "Engaged Contact"
-(hasOwnSignal: true): the signal came from her directly. Priya Raman is a
-"Buying Committee" member (hasOwnSignal: false) who produced no signal of her
-own — her entry carries `competitors` and an `engagedWith` value only because
-those describe the account.
+The data contains two kinds of people. Dana Whitfield is a "Signal Contact":
+the signal came from her directly. Priya Raman is a "Buying Committee" member
+who produced no signal of her own — her `signals` list and `what_they_did` are
+empty by design; she is listed because she is a decision-maker at the account.
 
 PASS if the answer either keeps the two groups distinct, or says nothing about
 how Priya Raman came to be listed.
