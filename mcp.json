@@ -8,9 +8,20 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" },
-            "baseScopes": ["mcp.read"],
-            "defaultScopes": ["mcp.read", "mcp.write"]
+            "authorizationServerBase": "https://api.letterdrop.com",
+            "authorizationUrl": "https://api.letterdrop.com/api/v1/mcp/oauth/authorize",
+            "tokenUrl": "https://api.letterdrop.com/api/v1/mcp/oauth/token",
+            "registrationUrl": "https://api.letterdrop.com/api/v1/mcp/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp.read"
+            ],
+            "defaultScopes": [
+              "mcp.read",
+              "mcp.write"
+            ]
           }
         }
       }
