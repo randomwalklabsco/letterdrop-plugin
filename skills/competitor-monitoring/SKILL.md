@@ -97,7 +97,9 @@ it, not whether you work it).
   the user's team, not a competitor signal; never count it as one.
 - `get_workflow` shows a workflow's steps; `get_workflow_lead_execution` shows
   how one person moved through it and why each filter passed or failed. Both
-  take the workflow id from its URL in the app.
+  need the workflow id, the last part of its URL in the app; ask the user for
+  it, since no tool lists workflows. `get_workflow_lead_execution` also needs
+  the person's work email, profile URL or full name.
 - `list_workspaces` says which workspace the connector is reading;
   `set_active_workspace` switches it without reconnecting.
 
