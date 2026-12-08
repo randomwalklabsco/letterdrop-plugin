@@ -56,8 +56,10 @@ and attribution is a claim rather than an ordering of dates.
 
 ## Tools
 
-The MCP server provides these tools, one per job, on top of the public
-[Letterdrop API](https://docs.letterdrop.com):
+The MCP server provides these tools, one per job, on top of the Letterdrop
+API. Most of them map to endpoints in the
+[public API docs](https://docs.letterdrop.com); `get_activity_leads` uses an
+endpoint that is not documented there yet.
 
 | Tool | Access |
 |---|---|
@@ -78,6 +80,9 @@ The MCP server provides these tools, one per job, on top of the public
 | `update_knowledge_base_buyer_filters` | write — replaces the saved lists it is sent |
 | `get_knowledge_base_company_context` | read |
 | `update_knowledge_base_company_context` | write — replaces the company description |
+| `get_activity_leads` | read — people showing activity on your own team's content and profiles |
+| `get_workflow` | read — one workflow's steps |
+| `get_workflow_lead_execution` | read — how one person moved through a workflow, step by step |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 
@@ -99,6 +104,13 @@ phone. Locations are the company's headquarters city and country, never a
 person's own. It also returns your own CRM records and your teammates' names
 and work email addresses.
 
+For activity toward your own team (`get_activity_leads`), it also returns the
+type of interaction, its date, the link to the post it was on, the name of the
+teammate or company page it was directed at, and, for a comment, the words the
+person wrote. For a workflow run (`get_workflow_lead_execution`), it returns
+each step's outcome and the same business contact details for the person; the
+step details carry no personal email or phone.
+
 It never returns personal email addresses, personal phone numbers, dates of
 birth, home addresses or a person's location. It does not look up new contact
 details, contact anyone, or send email, messages or sequences.
@@ -113,9 +125,16 @@ details, contact anyone, or send email, messages or sequences.
    may be evaluating a competitor. It does not read private messages, track
    anyone off-platform or across the web, or collect anything outside a
    professional context.
-2. **Your own CRM.** Accounts, contacts, deals and activity your workspace has
+2. **Public activity toward your own team.** Public interactions on
+   professional social networks directed at your own teammates or your
+   company's pages: a public reaction or comment on their post, a follow, or a
+   connection. Letterdrop records the interaction type, the date, the post
+   link, the teammate or page it was directed at, the text of a public comment,
+   and the person's public job title and employer. The same limits apply: no
+   private messages, no off-platform tracking.
+3. **Your own CRM.** Accounts, contacts, deals and activity your workspace has
    connected.
-3. **Business-contact data providers.** Business email and phone for a
+4. **Business-contact data providers.** Business email and phone for a
    contact, sourced from [DATA PROVIDERS].
 
 ### Legal basis

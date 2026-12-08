@@ -92,6 +92,14 @@ it, not whether you work it).
   appears as a buying-committee member; read it before explaining why someone
   is or is not in a committee. `get_knowledge_base_company_context` says what
   the user's company does and who it sells to; read it instead of asking.
+- `get_activity_leads` lists people showing activity on the user's own team
+  members' and company pages' content and profiles. That is activity toward
+  the user's team, not a competitor signal; never count it as one.
+- `get_workflow` shows a workflow's steps; `get_workflow_lead_execution` shows
+  how one person moved through it and why each filter passed or failed. Both
+  need the workflow id, the last part of its URL in the app; ask the user for
+  it, since no tool lists workflows. `get_workflow_lead_execution` also needs
+  the person's work email, profile URL or full name.
 - `list_workspaces` says which workspace the connector is reading;
   `set_active_workspace` switches it without reconnecting.
 
