@@ -73,7 +73,7 @@ The MCP server provides these tools, one per job, on top of the public
 | `add_target_accounts` | write |
 | `remove_target_accounts` | write — removes target accounts |
 | `get_target_account_job_changes` | read |
-| `list_tracked_competitors` | read |
+| `list_vendors` | read |
 | `get_knowledge_base_buyer_filters` | read |
 | `update_knowledge_base_buyer_filters` | write — replaces the saved lists it is sent |
 | `get_knowledge_base_company_context` | read |

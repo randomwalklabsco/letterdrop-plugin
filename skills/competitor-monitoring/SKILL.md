@@ -85,7 +85,7 @@ it, not whether you work it).
   for accounts they named.
 - `list_target_accounts`, `add_target_accounts`, `remove_target_accounts` and
   `get_target_account_job_changes` cover the Target Accounts page;
-  `list_tracked_competitors` names the competitors this workspace tracks.
+  `list_vendors` names the vendors in your category (competitors) this workspace tracks.
 - `get_knowledge_base_buyer_filters` is the workspace's definition of a buyer —
   company filters and job-title keywords for the decision-maker, end-user and
   full-buying-committee tabs. It decides who counts as a valid lead, and so who
