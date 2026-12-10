@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letterdrop",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Find the accounts that are in a competitor's sales cycle right now, see who is involved, and check what your CRM already says, so outreach and ad spend go to companies that are actually in market. Returns business contact details only.",
   "author": {
     "name": "Letterdrop",
@@ -73,12 +73,6 @@
               "prompt": "Add acme.com and globex.com to our target accounts.",
               "tools_triggered": "add_target_accounts",
               "expected_behavior": "Confirms the two domains with the user, adds them, and reports which were added and which were skipped as already present."
-            },
-            {
-              "description": "Switch workspace",
-              "prompt": "Show me the workspaces I can access and switch to the EMEA one.",
-              "tools_triggered": "list_workspaces, set_active_workspace",
-              "expected_behavior": "Lists the user's workspaces with the active one flagged, switches to the one named EMEA, and confirms later answers read that workspace."
             },
             {
               "description": "Explain a workflow run for one person",
