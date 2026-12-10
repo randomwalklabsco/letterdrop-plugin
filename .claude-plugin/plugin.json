@@ -1,7 +1,7 @@
 {
   "name": "letterdrop",
   "description": "Explore in-market accounts that might be purchasing from competing vendors right now. Filter and fetch contacts and accounts to prioritize in outreach and advertising. Returns business contact details only (no personal email or phone), built from public professional signals and your CRM; anyone listed can opt out by emailing privacy@letterdrop.com.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": {
     "name": "Letterdrop",
     "url": "https://letterdrop.com"
