@@ -89,14 +89,6 @@ can distinguish it from documented API functionality.
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 
-## ChatGPT
-
-We also publish this connector in the ChatGPT plugin directory. To use it in
-ChatGPT, open the plugin directory, find Letterdrop, add it, and sign in with
-your Letterdrop account; the connector reads the workspace you choose during
-authorization. The ChatGPT package lives in its own repository,
-https://github.com/randomwalklabsco/letterdrop-plugin-chatgpt.
-
 ## Data, sources and opt-out
 
 ### What it returns
