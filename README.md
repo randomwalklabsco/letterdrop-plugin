@@ -108,8 +108,8 @@ return the customer's own connected CRM records and its teammates' names and
 work email addresses.
 
 For activity involving our customer's team (`get_activity_leads`), we return
-the interaction type and date, the post URL, the teammate or company page the
-activity was directed at, and the text of a public comment when present. For a
+the interaction type and date, the content URL, the teammate or company page the
+activity was directed at, and the text the person wrote when present. For a
 workflow run (`get_workflow_lead_execution`), we return each step's outcome and
 the person's professional business-contact details; workflow step details do
 not include email addresses or phone numbers.
