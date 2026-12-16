@@ -67,9 +67,7 @@ evaluated.
 ## Tools
 
 Our MCP server exposes focused tools on top of the Letterdrop API. Most map to
-endpoints in our public API documentation. `get_activity_leads` uses an
-endpoint that is not yet documented publicly; we identify it here so reviewers
-can distinguish it from documented API functionality.
+endpoints in our public API documentation.
 
 | Tool | Access |
 |---|---|
@@ -97,13 +95,86 @@ can distinguish it from documented API functionality.
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 
-## Data sources
+## Data, sources and opt-out
 
-Account-level signals come from public business information such as RFPs and procurement documents, 10-Ks, job postings, DNS records, subprocessor lists, press releases, news, and public social posts indexed by search engines. Business contact details (work email, business or direct-dial phone) come from our licensed providers, Exa and Blitz. CRM data comes from the CRM you connect.
+### What it returns
 
-## Privacy
+We return professional business-contact information associated with accounts
+in the authorized workspace: name, job title, employer, company domain, public
+professional profile URL, work email, and business or direct-dial phone when
+available. We filter out consumer email domains such as Gmail. Location
+information is limited to company headquarters city and country. We also
+return the customer's own connected CRM records and its teammates' names and
+work email addresses.
 
-We return business contact details only, never home addresses or personal contact details. We rely on legitimate interests under GDPR Article 6(1)(f) for our market data and act as processor for your CRM data. Anyone can request access, correction, or deletion of their information, or object to its use, by emailing privacy@letterdrop.com. See https://letterdrop.com/privacy.
+For activity involving our customer's team (`get_activity_leads`), we return
+the interaction type and date, the post URL, the teammate or company page the
+activity was directed at, and the text of a public comment when present. For a
+workflow run (`get_workflow_lead_execution`), we return each step's outcome and
+the person's professional business-contact details; workflow step details do
+not include email addresses or phone numbers.
+
+We do not collect home addresses, personal contact details, financial
+information, government identifiers, or information about a person's private
+life. We do not collect or infer sensitive categories such as health,
+religion, political opinions, or trade-union membership; if we receive that
+kind of information accidentally, we remove it. The MCP connector reads and
+updates Letterdrop data in your workspace. It does not contact people or send
+email, messages, or sequences.
+
+### Where the data comes from
+
+1. We build account-level signals from public business information that may
+   indicate vendor use or evaluation. Sources include RFPs and procurement
+   documents, 10-Ks, job postings, DNS records, subprocessor lists and
+   data-processing agreements, articles, press releases, news, podcasts, and
+   public social posts indexed by search engines. We use Tavily, Parallel,
+   Exa, and Firecrawl to discover and inspect public pages, and review public
+   job boards such as Greenhouse and Ashby. We score these signals to
+   prioritize accounts; they are probabilistic and do not by themselves prove
+   a purchase is underway.
+2. Your connected CRM. We process the accounts, contacts, deals, and activity
+   your organization chooses to connect. We do not use one customer's CRM data
+   to build records for other customers.
+3. Professional contact information. Our licensed providers are Exa and Blitz.
+   We may use FullEnrich for optional work-email enrichment. We do not use
+   customer CRM data as a source for this market data.
+
+### Legal basis, customer-data boundaries, retention, and security
+
+For professional information in our market data, we determine the purposes
+and means of processing and act as controller. We rely on legitimate
+interests under GDPR Article 6(1)(f): operating our market-intelligence
+service and helping customers understand their markets. We have documented a
+balancing assessment and can provide a summary on request. For data a
+customer sends from its CRM or another connected system, that customer
+decides what is shared and why, and we act as processor. We use customer data
+only to provide the service; we do not use it to build records for other
+customers or train models that serve other customers. We retain market data
+while it remains current and useful, check records periodically, and delete
+records we can no longer verify. Connected-system data is retained according
+to the customer's settings, and for 30 days after disconnection. We protect
+data with encryption in transit and at rest, access controls, regular review,
+and independent testing at least annually. We are SOC 2 Type II certified; our
+report and bridge letter are available under NDA, and our DPA and
+subprocessor list are available through our trust center.
+
+### Notice to the people in this data
+
+We publish our privacy notice at https://letterdrop.com/privacy. It explains
+the information we handle, its sources and purposes, our retention practices,
+the rights available to people whose professional information appears in our
+market data, and how to contact us. We act as controller for this market
+data; individuals may contact us directly at privacy@letterdrop.com.
+
+### Opt out and removal
+
+Anyone may request access, correction, deletion, or restriction of their
+professional information, or object to its use, by emailing
+privacy@letterdrop.com. We will remove the record from our market data and
+customer results, notify customers who already received it, and action the
+request within 30 days. Our privacy notice describes this process:
+https://letterdrop.com/privacy.
 
 ## Authentication
 
