@@ -1,13 +1,20 @@
-# Letterdrop plugin
+# Letterdrop for Claude
 
-We help sales teams identify accounts showing public evidence of vendor
-evaluation, understand the relevant business contacts and CRM context, and
-prioritize outreach or ad spend. Our signals support prioritization; they do
-not guarantee a live deal or purchase.
+With Letterdrop, you can ask questions in natural language and get back structured data about the companies evaluating your competitors, the people involved, and what your CRM already says about them. Behind the scenes, your AI assistant calls the Letterdrop API on your behalf, scoped to the workspace you sign in to.
 
-We publish a Letterdrop MCP connector with three commands and a skill. They
-help Claude interpret our fields correctly and explain what the data supports
-instead of inferring meaning from field names.
+Use it to:
+
+- Prioritize accounts: rank the companies to work this week by competitor signal and timing, with why now and who to contact.
+- Brief an account: signals, buying committee, outreach history and CRM deal state in one call.
+- Track changes: see which accounts moved since a date.
+- Report impact: deals, meetings, pipeline and win rate from competitor signals.
+- Build audiences: export an ad audience or contact list as a CSV link.
+- Manage targeting: target accounts, buyer filters and your company description.
+- See engagement with your own team's content, and how a lead moved through a workflow.
+
+Signals support prioritization; they don't guarantee a live deal or purchase.
+
+This plugin bundles the Letterdrop MCP connector with three commands and a skill.
 
 ## Install
 
@@ -60,9 +67,7 @@ evaluated.
 ## Tools
 
 Our MCP server exposes focused tools on top of the Letterdrop API. Most map to
-endpoints in our public API documentation. `get_activity_leads` uses an
-endpoint that is not yet documented publicly; we identify it here so reviewers
-can distinguish it from documented API functionality.
+endpoints in our public API documentation.
 
 | Tool | Access |
 |---|---|
@@ -86,6 +91,7 @@ can distinguish it from documented API functionality.
 | `get_activity_leads` | read — people showing activity on your own team's content and profiles |
 | `get_workflow` | read — one workflow's steps |
 | `get_workflow_lead_execution` | read — how one person moved through a workflow, step by step |
+| `get_public_profile` | read — anyone's public profile from their profile URL, and their content from the last 90 days |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 
@@ -102,8 +108,8 @@ return the customer's own connected CRM records and its teammates' names and
 work email addresses.
 
 For activity involving our customer's team (`get_activity_leads`), we return
-the interaction type and date, the post URL, the teammate or company page the
-activity was directed at, and the text of a public comment when present. For a
+the interaction type and date, the content URL, the teammate or company page the
+activity was directed at, and the text the person wrote when present. For a
 workflow run (`get_workflow_lead_execution`), we return each step's outcome and
 the person's professional business-contact details; workflow step details do
 not include email addresses or phone numbers.

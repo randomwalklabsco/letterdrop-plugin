@@ -101,9 +101,9 @@ it, not whether you work it).
   it, since no tool lists workflows. `get_workflow_lead_execution` also needs
   the person's work email, profile URL or full name.
 - `list_workspaces` says which workspace the connector is reading;
-  `set_active_workspace` switches it without reconnecting.
+  `set_active_workspace` switches it without signing in again.
 
-`find_accounts` follows `pagination.next_cursor` until `pagination.has_more`
+`find_accounts` pages through `pagination.next_cursor` until `pagination.has_more`
 is false; do not stop at the first page because it looked complete. Narrow
 with filters rather than fetching everything and discarding rows — filters run
 on the server across every page, your own narrowing does not.
