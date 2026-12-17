@@ -12,7 +12,9 @@
 "needs_person": true,
 "details": { "provider": null },
 "next_step": "Ask a workspace admin to open https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations, find HubSpot or Salesforce and click Connect, then check this status again.",
-"connect_url": "https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations"
+"connect_url": "https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations",
+"sign_in_tool": "create_sign_in_link",
+"sign_in_integrations": ["hubspot", "salesforce"]
 },
 { "step": "buyer_filters", "status": "done", "required": true, "needs_person": false, "next_step": "", "connect_url": "" },
 { "step": "who_we_sell_to", "status": "done", "required": true, "needs_person": false, "next_step": "", "connect_url": "" },
@@ -36,7 +38,7 @@
 "connect_url": "",
 "tool": "update_setup"
 },
-{ "step": "slack", "status": "todo", "required": false, "needs_person": true, "details": { "workspace_name": "" }, "next_step": "Ask a workspace admin to open https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations, find Slack and click Connect, then check this status again.", "connect_url": "https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations" },
+{ "step": "slack", "status": "todo", "required": false, "needs_person": true, "details": { "workspace_name": "" }, "next_step": "Ask a workspace admin to open https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations, find Slack and click Connect, then check this status again.", "connect_url": "https://app.letterdrop.com/64b7f0c2e9b1d40012ab34cd/settings/integrations", "sign_in_tool": "create_sign_in_link", "sign_in_integrations": ["slack"] },
 {
 "step": "monitoring",
 "status": "todo",

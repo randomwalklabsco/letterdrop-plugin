@@ -104,6 +104,7 @@ endpoints in our public API documentation.
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
 | `get_setup_status` | read: each setup step, done or to do, and what it needs |
+| `create_sign_in_link` | write: gives you the link to sign in to Slack, HubSpot or Salesforce; changes nothing by itself |
 | `update_setup` | write: saves setup answers (competitors, roles to track, where leads go) |
 | `create_crm_fields` | write: creates the Letterdrop fields you pick in your CRM; a field that exists is left as it is |
 | `set_customer_field` | write: sets how a customer is told from a prospect |

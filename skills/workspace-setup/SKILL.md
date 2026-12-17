@@ -18,7 +18,9 @@ guess an answer that belongs to the user.
 2. Take the first `todo` step.
    - `needs_person: true`: a browser sign-in. Give the user the step's link
      (`connect_url`, or `setup_url` on some workspaces) and the `next_step`
-     text, and wait until they say it is done.
+     text, and wait until they say it is done. When the step also names
+     `sign_in_tool` (the CRM and Slack do), you can hand over a direct sign-in
+     link instead: see "Sign-in links" below.
    - It names a `tool`: ask the user for the answer, then call that tool.
 3. Call `get_setup_status` again and repeat until `ready_to_finish` is true.
 
@@ -32,17 +34,37 @@ confirm which one to set up.
 
 | Step | Who | How |
 |---|---|---|
-| `crm` | a person | Sign in to HubSpot or Salesforce at `connect_url`. |
+| `crm` | a person | Sign in to HubSpot or Salesforce with the link from `create_sign_in_link`, or at `connect_url`. |
 | `buyer_filters` | you | `update_knowledge_base_buyer_filters`: company sizes, HQ countries, buyer job titles. |
 | `who_we_sell_to` | you | `update_knowledge_base_company_context`. |
 | `competitors` | you | `update_setup` with `competitor_domains` and `tracked_roles`. |
 | `lead_destination` | you | `update_setup` with `lead_destination` and its details. |
-| `slack` | a person | Sign in to Slack at `connect_url`. Needed only when leads go to Slack. |
+| `slack` | a person | Sign in to Slack with the link from `create_sign_in_link`, or at `connect_url`. Needed only when leads go to Slack. |
 | `monitoring` | you, after a yes | `finish_setup`. |
 
 For the buyer definition and the who-we-sell-to answer, draft from the
 company's website and what the user tells you, show the draft, and save it
 only after they agree.
+
+## Sign-in links
+
+`create_sign_in_link` returns the link the Letterdrop app's own button opens
+for Slack, HubSpot or Salesforce. The user approves in that system and lands
+back in Letterdrop.
+
+- Ask first which CRM they use, and for Salesforce whether it is a sandbox
+  (`salesforce_sandbox: true`). Do not guess.
+- Give `sign_in_url` to the user in this conversation and nowhere else.
+  Whoever opens it attaches their own account to the workspace.
+- Say how long it works (`expires_in_minutes`: 10 for Slack, 30 for
+  Salesforce). If it has run out, ask for a new one.
+- `letterdrop_login_required: true` (HubSpot): the user must already be signed
+  in to Letterdrop in that browser, as someone who can manage the CRM.
+- It is refused when that integration is already in place (for a CRM, when
+  either CRM is). Replacing one is done in Letterdrop on the Integrations
+  page: give the user that page instead.
+- When the user says they are done, call `get_setup_status` again and check
+  that the step reads `done`.
 
 ## Asking for the answers
 
