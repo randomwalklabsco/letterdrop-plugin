@@ -10,11 +10,12 @@ Use it to:
 - Report impact: deals, meetings, pipeline and win rate from competitor signals.
 - Build audiences: export an ad audience or contact list as a CSV link.
 - Manage targeting: target accounts, buyer filters and your company description.
+- Set up a new workspace: answer the setup questions in a conversation, choose where leads go, turn monitoring on and check that a lead arrives in the expected format.
 - See engagement with your own team's content, and how a lead moved through a workflow.
 
 Signals support prioritization; they don't guarantee a live deal or purchase.
 
-This plugin bundles the Letterdrop MCP connector with three commands and a skill.
+This plugin bundles the Letterdrop MCP connector with four commands and two skills.
 
 ## Install
 
@@ -46,6 +47,7 @@ account; the connector reads the workspace you choose during authorization.
 | `/in-market-accounts [filter]` | Accounts showing competitor buying signals now, ranked for outreach |
 | `/account-brief <company>` | One account in depth: signals, committee, outreach history, CRM state |
 | `/buyer-filters [change]` | The buyer definition (company size, locations, job-title keywords per tab) that decides who counts as a valid lead; updated only on explicit confirmation |
+| `/setup-workspace [what to set up]` | Setup, step by step: competitors, where leads go, CRM fields, then monitoring on and a test lead, each only on explicit confirmation |
 
 You do not have to use the commands — plain language works too:
 
@@ -63,6 +65,13 @@ explains how we interpret signals, buying-committee membership, and
 attribution. A contact can be relevant to a buying committee without producing
 a signal personally, and dates alone do not establish which vendor was
 evaluated.
+
+Our `workspace-setup` skill loads when you ask to set up Letterdrop. Claude
+does the steps it can (the buyer definition, competitors, where leads go, CRM
+fields), gives you the link for each sign-in only you can do (Slack, your CRM),
+and asks before it turns monitoring on. Turning monitoring on starts
+invitations on the professional network to the tracked people at your
+competitors, exactly as finishing setup in the app does.
 
 ## Tools
 
@@ -94,6 +103,13 @@ endpoints in our public API documentation.
 | `get_public_profile` | read — anyone's public profile from their profile URL, and their content from the last 90 days |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
+| `get_setup_status` | read: each setup step, done or to do, and what it needs |
+| `create_sign_in_link` | write: gives you the link to sign in to Slack, HubSpot or Salesforce; changes nothing by itself |
+| `update_setup` | write: saves setup answers (competitors, roles to track, where leads go) |
+| `create_crm_fields` | write: creates the Letterdrop fields you pick in your CRM; a field that exists is left as it is |
+| `set_customer_field` | write: sets how a customer is told from a prospect |
+| `finish_setup` | write: turns monitoring on, only with your confirmation |
+| `send_test_lead` | write: sends one sample lead to your destination |
 
 ## Data, sources and opt-out
 
