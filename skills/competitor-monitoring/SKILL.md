@@ -102,6 +102,11 @@ it, not whether you work it).
   the person's work email, profile URL or full name.
 - `list_workspaces` says which workspace the connector is reading;
   `set_active_workspace` switches it without signing in again.
+- Ads in the ad account connected to Letterdrop: `ads_status` first (what
+  is set up and what blocks a campaign), `ads_sync_audience` to upload the
+  account and exclusion lists, `ads_create_campaign` and `ads_add_ad` for
+  drafts, `ads_update_campaign` to change the budget or turn a campaign on or
+  off, and `ads_results` for spend, clicks and leads.
 
 `find_accounts` pages through `pagination.next_cursor` until `pagination.has_more`
 is false; do not stop at the first page because it looked complete. Narrow
@@ -153,10 +158,14 @@ worse than reporting it:
 
 ## What this connector cannot do
 
-It cannot contact anyone on the workspace's behalf, and it cannot create or run
-outreach sequences. Its writes stay inside Letterdrop: an account's claim or
+It cannot send email, direct messages or outreach sequences on the
+workspace's behalf. Its writes stay inside Letterdrop: an account's claim or
 dismissal (`update_account`), the target account list, the Knowledge Base
 (buyer filters and company context), and which of the user's workspaces it
-reads. The Knowledge Base writes change what every future read returns —
+reads. The one exception is the ads tools, which work in the ad account the
+workspace connected: they upload company lists, create draft campaigns and
+ads (message ads included), and turn a campaign on or off. Nothing spends
+until `ads_update_campaign` turns a campaign on, and only call it with
+`status: "ACTIVE"` after the user confirms the budget in this conversation. The Knowledge Base writes change what every future read returns —
 confirm the exact change with the user before calling them. After
 `set_active_workspace`, say which workspace each answer is from.
