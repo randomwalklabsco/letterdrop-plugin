@@ -75,6 +75,10 @@ it, not whether you work it).
   and quote its `caveats`.
 - "Tell me about this company before my call" → `get_account_brief`: signals,
   people, outreach so far, opportunities and job postings for one account.
+- "Who works where / who reports to whom at this account?" →
+  `get_account_brief` with `sections: ["org_chart"]`: teams, and each person's
+  `manager_id`. Reporting lines are inferred from job titles: call them likely,
+  never confirmed.
 - A specific list or table ("High priority accounts on HubSpot") →
   `find_accounts`. Call `describe_fields` first when you need this workspace's
   competitor names, stages, owners or custom field values — never guess a
