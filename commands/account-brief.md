@@ -22,6 +22,9 @@ Cover:
 4. **CRM** — deal status, stage, amount, owner and close date, plus any live
    opportunities.
 5. **Hiring** — any job postings that bear on the evaluation.
+6. **Team structure** — from `org_chart`: the teams, and who likely reports to
+   whom among the people above. The reporting lines are inferred from job
+   titles, so say "likely reports to", never "reports to".
 
 End with a recommendation that is one of the four jobs, checked in this
 order: alert the CSM if it is a customer (name `crm_account_owner_email`);
