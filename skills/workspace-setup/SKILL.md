@@ -35,7 +35,7 @@ confirm which one to set up.
 | Step | Who | How |
 |---|---|---|
 | `crm` | a person | Sign in to HubSpot or Salesforce with the link from `create_sign_in_link`, or at `connect_url`. |
-| `buyer_filters` | you | `update_knowledge_base_buyer_filters`: company sizes, HQ countries, buyer job titles. |
+| `buyer_filters` | you | `update_knowledge_base_buyer_filters`: the Full Buying Committee's job titles, excluded keywords and countries, plus company sizes, industries and HQ countries. |
 | `who_we_sell_to` | you | `update_knowledge_base_company_context`. |
 | `competitors` | you | `update_setup` with `competitor_domains` and `tracked_roles`. |
 | `lead_destination` | you | `update_setup` with `lead_destination` and its details. |
@@ -70,6 +70,19 @@ back in Letterdrop.
 
 Ask for one thing at a time, in the user's words, and offer the choices:
 
+- **The buyer.** Read `get_knowledge_base_buyer_filters` first: a new
+  workspace may already hold a generated definition, so show what is there
+  and ask what to change.
+  - The people go in `full_buying_committee`: job title keywords for everyone
+    involved in a buying decision (`job_titles`), keywords to leave out
+    (`excluded_job_titles`) and the countries those people are in
+    (`locations`). Competitor monitoring reads this tab only, and it is the
+    only one the app shows in a workspace that uses just competitor
+    monitoring. Titles saved to `decision_makers` or
+    `individual_contributors` do not reach it, so do not put the buyer there.
+  - The companies go in `company_filters`: sizes, industries and HQ
+    countries.
+  - The step stays `todo` until the committee has job titles.
 - **Competitors.** Ask which companies they lose deals to. The tool takes
   website domains (`gong.io`), not names or page addresses, so confirm each
   domain. The user's own company is refused.
